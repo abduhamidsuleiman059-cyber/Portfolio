@@ -1,0 +1,85 @@
+/* ============================================================
+   Abdu Hamid — Portfolio
+   Responsive / mobile refinements
+   Loaded AFTER style.css — only adds overrides, changes nothing
+   on desktop above 900px.
+   ============================================================ */
+
+html{ overflow-x: hidden; }
+body{ overflow-x: hidden; }
+
+/* ---------- Header: stop it overflowing on small phones ---------- */
+@media (max-width: 900px){
+  .site-header .container{ height: 68px; }
+  .logo{ font-size: 16px; }
+  .logo .dev{ display: none; }
+
+  .header-actions{ gap: 8px; }
+  .header-actions .icon-btn{ display: none; }   /* GitHub + WhatsApp live in the mobile menu instead */
+  .avatar-btn{ width: 34px; height: 34px; }
+  .nav-toggle{ width: 36px; height: 36px; font-size: 15px; }
+
+  .mobile-nav{ padding: 10px 20px 18px; }
+  .mobile-nav a{ padding: 13px 4px; font-size: 15.5px; }
+  .mobile-actions .avatar-btn{ width: 36px; height: 36px; }
+}
+
+/* ---------- General spacing: tighter, app-like, on phones ---------- */
+@media (max-width: 640px){
+  .container{ padding: 0 18px; }
+
+  .hero{ padding: 46px 0 56px; }
+  .hero-copy .lede{ font-size: 16px; }
+  .hero-actions{ margin-top: 26px; }
+  .hero-actions .btn{ flex: 1 1 auto; text-align: center; }
+  .hero-meta{ gap: 20px; margin-top: 32px; padding-top: 22px; }
+
+  .mock-stack{ height: 230px; margin-top: 6px; }
+  .browser-card{ width: 92%; }
+  .browser-card.front{ top: 48px; }
+  .browser-card .url{ font-size: 10px; }
+
+  .section{ padding: 56px 0; }
+  .section-head{ margin-bottom: 30px; }
+  .section-head h2{ font-size: 24px; }
+
+  .service-card{ padding: 24px 20px; }
+  .work-body{ padding: 18px 18px 22px; }
+  .work-links{ flex-direction: column; }
+  .work-links .btn{ width: 100%; }
+
+  .project-row{ padding: 36px 0; gap: 24px; }
+  .project-info .desc{ max-width: none; }
+  .project-links .btn{ width: 100%; }
+  .secondary-thumb{ padding: 8px; }
+  .secondary-thumb img{ width: 52px; height: 52px; }
+
+  .cta-band{ padding: 32px 24px; flex-direction: column; text-align: center; }
+  .cta-band .actions{ width: 100%; justify-content: center; }
+  .cta-band .actions .btn{ flex: 1 1 auto; }
+
+  .site-footer .container{ flex-direction: column; text-align: center; gap: 14px; }
+  .footer-links{ justify-content: center; flex-wrap: wrap; }
+
+  .about-hero{ padding: 40px 0 56px; }
+  .about-copy .hero-actions .btn{ flex: 1 1 auto; text-align: center; }
+  .skill-item{ padding: 18px; }
+
+  .contact-info, .contact-form-card{ padding: 24px 20px; }
+  .contact-form .btn{ width: 100%; }
+}
+
+/* ---------- Auth modal: modern bottom-sheet on phones ---------- */
+@media (max-width: 640px){
+  .modal-overlay{ align-items: flex-end; padding: 0; }
+  .modal-card{
+    max-width: none;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding: 28px 22px 26px;
+    border-bottom: none;
+  }
+  .modal-overlay.open .modal-card{ transform: translateY(0); }
+  .modal-card{ transform: translateY(24px); }
+  .auth-form .btn{ width: 100%; }
+}
