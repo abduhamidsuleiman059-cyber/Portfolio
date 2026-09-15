@@ -6,10 +6,21 @@
 <title>Abdu Hamid — Freelance Web Developer, Mombasa</title>
 <meta name="description" content="Abdu Hamid is a freelance web developer in Mombasa, Kenya, building fast, responsive websites and web apps for businesses.">
 
+<!-- Anti-flash: set theme before first paint -->
+<script>
+(function(){
+  try{
+    var saved = localStorage.getItem('ah-theme');
+    if(saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  }catch(e){}
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
@@ -18,7 +29,10 @@
 <!-- ============ HEADER ============ -->
 <header class="site-header">
   <div class="container">
-    <a href="index.html" class="logo"><span class="bracket">&lt;/</span>Abdu Hamid<span class="bracket">&gt;</span></a>
+    <a href="index.html" class="logo">
+      <img src="assets/images/profile-abduhamid.jpg" alt="">
+      <span class="bracket">&lt;/</span>Abdu Hamid<span class="bracket">&gt;</span>
+    </a>
 
     <nav class="main-nav" aria-label="Primary">
       <ul>
@@ -30,7 +44,7 @@
 
     <div class="header-actions">
       <button class="avatar-btn" data-open-auth aria-haspopup="dialog" aria-label="Account">
-        <img src="assets/images/profile-abduhamid.jpg" alt="Abdu Hamid">
+        <i class="fa-solid fa-user"></i>
       </button>
       <a class="icon-btn" href="https://github.com/abduhamidsuleiman059-cyber" target="_blank" rel="noopener" aria-label="GitHub profile">
         <i class="fa-brands fa-github"></i>
@@ -38,6 +52,12 @@
       <a class="icon-btn whatsapp" href="https://wa.me/254713189845" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
       </a>
+      <a class="icon-btn gmail" href="mailto:abduhamidsuleiman059@gmail.com" aria-label="Email Abdu">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
         <i class="fa-solid fa-bars"></i>
       </button>
@@ -49,11 +69,10 @@
     <a href="projects.html">Projects</a>
     <a href="about.html">About Me</a>
     <div class="mobile-actions">
-      <button class="avatar-btn" data-open-auth aria-haspopup="dialog" aria-label="Account">
-        <img src="assets/images/profile-abduhamid.jpg" alt="Abdu Hamid">
-      </button>
       <a class="icon-btn" href="https://github.com/abduhamidsuleiman059-cyber" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fa-brands fa-github"></i></a>
       <a class="icon-btn whatsapp" href="https://wa.me/254713189845" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a class="icon-btn gmail" href="mailto:abduhamidsuleiman059@gmail.com" aria-label="Email Abdu"><i class="fa-solid fa-envelope"></i></a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme"><i class="fa-solid fa-moon"></i></button>
     </div>
   </div>
 </header>
@@ -207,7 +226,10 @@ export default developer;</pre>
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
   <div class="container">
-    <a href="index.html" class="logo"><span class="bracket">&lt;/</span>Abdu Hamid<span class="bracket">&gt;</span></a>
+    <a href="index.html" class="logo">
+      <img src="assets/images/profile-abduhamid.jpg" alt="">
+      <span class="bracket">&lt;/</span>Abdu Hamid<span class="bracket">&gt;</span>
+    </a>
     <ul class="footer-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="projects.html">Projects</a></li>
@@ -216,6 +238,7 @@ export default developer;</pre>
     <div class="footer-socials">
       <a class="icon-btn" href="https://github.com/abduhamidsuleiman059-cyber" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fa-brands fa-github"></i></a>
       <a class="icon-btn whatsapp" href="https://wa.me/254713189845" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a class="icon-btn gmail" href="mailto:abduhamidsuleiman059@gmail.com" aria-label="Email Abdu"><i class="fa-solid fa-envelope"></i></a>
     </div>
   </div>
   <div class="container">
@@ -223,7 +246,19 @@ export default developer;</pre>
   </div>
 </footer>
 
-<!-- ============ AUTH MODAL (front-end UI demo) ============ -->
+<!-- ============ BOTTOM NAV (mobile only) ============ -->
+<nav class="bottom-nav" aria-label="Mobile quick nav">
+  <a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <a href="projects.html"><i class="fa-solid fa-diagram-project"></i><span>Projects</span></a>
+  <a href="about.html"><i class="fa-solid fa-user"></i><span>About</span></a>
+  <a href="https://wa.me/254713189845" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>Chat</span></a>
+  <button data-open-auth aria-haspopup="dialog" aria-label="Account">
+    <span class="bn-avatar"><i class="fa-solid fa-user"></i></span>
+    <span>Account</span>
+  </button>
+</nav>
+
+<!-- ============ AUTH MODAL (Firebase — Sign In / Register / Google) ============ -->
 <div class="modal-overlay" id="authOverlay">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <button class="modal-close" id="authClose" aria-label="Close">
@@ -270,12 +305,19 @@ export default developer;</pre>
       <button type="submit" class="btn btn-primary">Create account</button>
     </form>
 
-    <p class="auth-note">This is a front-end UI demo — no data is stored.</p>
+    <div class="auth-divider">or</div>
+    <button type="button" class="btn-google" data-google-signin>
+      <i class="fa-brands fa-google"></i> Continue with Google
+    </button>
+
+    <p class="auth-note">No account yet? Switch to Register above.</p>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/script.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/nav.js"></script>
+<script type="module" src="assets/js/auth.js"></script>
 </body>
 </html>

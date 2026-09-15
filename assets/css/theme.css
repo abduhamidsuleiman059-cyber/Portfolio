@@ -1,0 +1,114 @@
+/* ============================================================
+   Abdu Hamid — Portfolio
+   THEME SYSTEM
+   Loaded BEFORE style.css. Owns every color token on the site.
+   Light = default (no data-theme attribute needed).
+   Dark  = [data-theme="dark"] on <html>, set by assets/js/theme.js.
+   ============================================================ */
+
+:root{
+  /* ---------- structural tokens (not color) ---------- */
+  --font-head: "Manrope", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --container: 1180px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --nav-height: 76px;
+  --bottom-nav-height: 64px;
+
+  /* ---------- LIGHT THEME (default) ---------- */
+  --bg: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-elevated-2: #F6F6F7;
+  --bg-header: rgba(255,255,255,0.86);
+  --line: rgba(10,10,10,0.10);
+  --line-strong: rgba(10,10,10,0.20);
+
+  --primary: #D90429;          /* strong red */
+  --primary-dim: #B0031F;
+  --primary-soft: rgba(217,4,41,0.10);
+  --primary-soft-strong: rgba(217,4,41,0.22);
+  --accent: #D90429;
+  --nav-accent: #D90429;
+
+  --text: #0A0A0A;             /* small/body fonts: strong black */
+  --muted: #46464B;
+
+  --heading: #D90429;          /* big fonts: red fill */
+  --heading-stroke: #0A0A0A;   /* big fonts: black border */
+
+  --on-primary: #FFFFFF;
+  --shadow-lg: 0 30px 70px -24px rgba(10,10,10,0.22);
+  --shadow-card: 0 16px 40px -18px rgba(10,10,10,0.16);
+  --glow: rgba(217,4,41,0.16);
+  --glow-soft: rgba(217,4,41,0.08);
+  --scrollbar-track: #F1F1F2;
+}
+
+[data-theme="dark"]{
+  /* ---------- DARK THEME (toggle) ---------- */
+  --bg: #000000;
+  --bg-elevated: #0B0B0C;
+  --bg-elevated-2: #141416;
+  --bg-header: rgba(0,0,0,0.82);
+  --line: rgba(255,255,255,0.10);
+  --line-strong: rgba(255,255,255,0.22);
+
+  --primary: #FF2E48;
+  --primary-dim: #C4102A;
+  --primary-soft: rgba(255,46,72,0.14);
+  --primary-soft-strong: rgba(255,46,72,0.28);
+  --accent: #FF2E48;
+  --nav-accent: #FF2E48;
+
+  --text: #FFFFFF;             /* small/body fonts: strong white */
+  --muted: #B8B8BE;
+
+  --heading: #FFFFFF;          /* big fonts: white fill */
+  --heading-stroke: #FF2E48;   /* big fonts: red border */
+
+  --on-primary: #0A0A0A;
+  --shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.85);
+  --shadow-card: 0 16px 44px -18px rgba(0,0,0,0.7);
+  --glow: rgba(255,46,72,0.20);
+  --glow-soft: rgba(255,46,72,0.10);
+  --scrollbar-track: #0B0B0C;
+}
+
+/* Smooth theme switch, no color-flash */
+html{
+  background: var(--bg);
+  transition: background-color 0.25s ease;
+}
+body,
+.site-header,
+.mobile-nav,
+.bottom-nav,
+.modal-card,
+.work-card,
+.service-card,
+.contact-info,
+.contact-form-card,
+.browser-card,
+.toast{
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ---------- Premium "big font" treatment ---------- */
+.hero-copy h1,
+.section-head h2,
+.about-copy h1,
+.page-intro h1,
+.cta-band h2,
+.modal-card h3{
+  color: var(--heading);
+  -webkit-text-stroke: 1px var(--heading-stroke);
+  text-shadow: 0 1px 0 var(--heading-stroke);
+  paint-order: stroke fill;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar{ width: 10px; height: 10px; }
+::-webkit-scrollbar-track{ background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb{ background: var(--line-strong); border-radius: 10px; }
