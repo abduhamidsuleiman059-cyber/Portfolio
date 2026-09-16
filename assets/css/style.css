@@ -6,7 +6,7 @@
    ============================================================ */
 
 *{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; }
+html{ scroll-behavior: smooth; overflow-x: hidden; }
 
 body{
   margin: 0;
@@ -16,6 +16,7 @@ body{
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -452,11 +453,12 @@ body{
   padding: 4px 10px;
   border-radius: 6px;
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.browser-card img{ width: 100%; display: block; }
+.browser-card img{ width: 100%; max-width: 100%; display: block; }
 
 .browser-card.back{
   right: 0;
@@ -637,7 +639,7 @@ body{
 .project-row:last-of-type{ margin-bottom: 0; }
 .project-row.reverse .project-visual{ order: 2; }
 .project-row.reverse .project-info{ order: 1; }
-.project-info{ display: flex; flex-direction: column; height: 100%; }
+.project-info{ display: flex; flex-direction: column; height: 100%; min-width: 0; }
 .project-info .project-links,
 .project-info .deploy-note{ margin-top: auto; padding-top: 26px; }
 
@@ -669,7 +671,7 @@ body{
 .deploy-note{ font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .deploy-note i{ color: var(--nav-accent); }
 
-.project-visual{ position: relative; }
+.project-visual{ position: relative; min-width: 0; }
 .project-visual .browser-card{ position: static; width: 100%; transform: none; box-shadow: 0 24px 50px -24px rgba(0,0,0,0.5); }
 .project-visual:hover .browser-card{ transform: none; }
 
@@ -690,7 +692,7 @@ body{
   border-radius: 7px;
   border: 1px solid var(--line);
 }
-.secondary-thumb span{ font-size: 13px; color: var(--muted); }
+.secondary-thumb span{ font-size: 13px; color: var(--muted); min-width: 0; }
 .secondary-thumb strong{ display: block; font-family: var(--font-head); font-size: 13.5px; color: var(--text); margin-bottom: 2px; }
 
 @media (max-width: 900px){
